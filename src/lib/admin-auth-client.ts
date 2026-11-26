@@ -20,7 +20,7 @@ export type AdminNavGroupChild = {
 export type AdminNavGroup = {
   kind: "group";
   label: string;
-  icon: "flota" | "administracion";
+  icon: "agenda" | "flota" | "administracion";
   /** Si se omite, el grupo se habilita cuando al menos un submenú está permitido. */
   permission?: AccessPermissionKey;
   children: AdminNavGroupChild[];
@@ -46,25 +46,29 @@ export const ADMIN_NAV_ITEMS: AdminNavItem[] = [
       pathname === "/agendamientos" && vista === "calendario",
   },
   {
-    kind: "link",
-    label: "Motivos",
-    href: "/agendamientos/motivos",
-    permission: "motivos",
-    isActive: (pathname) => pathname.startsWith("/agendamientos/motivos"),
-  },
-  {
-    kind: "link",
-    label: "Feriados",
-    href: "/agendamientos/feriados",
-    permission: "motivos",
-    isActive: (pathname) => pathname.startsWith("/agendamientos/feriados"),
-  },
-  {
-    kind: "link",
-    label: "Ejecutivos",
-    href: "/agendamientos/ejecutivos",
-    permission: "ejecutivos",
-    isActive: (pathname) => pathname.startsWith("/agendamientos/ejecutivos"),
+    kind: "group",
+    label: "Agenda",
+    icon: "agenda",
+    children: [
+      {
+        label: "Motivos",
+        href: "/agendamientos/motivos",
+        permission: "motivos",
+        isActive: (pathname) => pathname.startsWith("/agendamientos/motivos"),
+      },
+      {
+        label: "Feriados",
+        href: "/agendamientos/feriados",
+        permission: "motivos",
+        isActive: (pathname) => pathname.startsWith("/agendamientos/feriados"),
+      },
+      {
+        label: "Ejecutivos",
+        href: "/agendamientos/ejecutivos",
+        permission: "ejecutivos",
+        isActive: (pathname) => pathname.startsWith("/agendamientos/ejecutivos"),
+      },
+    ],
   },
   {
     kind: "group",
@@ -236,7 +240,16 @@ export function isAdminNavGroupActive(
 ) {
   return (
     group.children.some((child) => child.isActive(pathname, vista)) ||
-    (group.icon === "flota" && isFlotaPath(pathname))
+    (group.icon === "flota" && isFlotaPath(pathname)) ||
+    (group.icon === "agenda" && isAgendaPath(pathname))
+  );
+}
+
+export function isAgendaPath(pathname: string) {
+  return (
+    pathname.startsWith("/agendamientos/motivos") ||
+    pathname.startsWith("/agendamientos/feriados") ||
+    pathname.startsWith("/agendamientos/ejecutivos")
   );
 }
 

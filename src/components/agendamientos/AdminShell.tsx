@@ -161,6 +161,12 @@ function AdminNavigation({
                           strokeLinejoin="round"
                           d="M3 13h13l3-4H9m-6 4v5h2.5M16 18.5a1.5 1.5 0 11-3 0 1.5 1.5 0 013 0zm-9 0a1.5 1.5 0 11-3 0 1.5 1.5 0 013 0z"
                         />
+                      ) : item.icon === "agenda" ? (
+                        <path
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          d="M8 3v2m8-2v2M4.5 8h15M6 5.5h12A1.5 1.5 0 0119.5 7v12A1.5 1.5 0 0118 20.5H6A1.5 1.5 0 014.5 19V7A1.5 1.5 0 016 5.5zM8 12h2.5v2.5H8V12zm5.5 0H16v2.5h-2.5V12z"
+                        />
                       ) : (
                         <path
                           strokeLinecap="round"
